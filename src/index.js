@@ -2,7 +2,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. Meta Webhook Verification
     if (request.method === "GET") {
       const mode = url.searchParams.get("hub.mode");
       const token = url.searchParams.get("hub.verify_token");
@@ -14,7 +13,6 @@ export default {
       return new Response("Forbidden", { status: 403 });
     }
 
-    // 2. Incoming WhatsApp Events
     if (request.method === "POST") {
       const body = await request.json().catch(() => null);
       const entry = body?.entry?.[0];
